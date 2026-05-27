@@ -1,0 +1,42 @@
+name: Enterprise Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Build Backend
+      run: |
+        docker build -t backend:latest ./backend
+
+    - name: Build Frontend
+      run: |
+        docker build -t frontend:latest ./frontend
+
+    - name: Load Images Into Minikube
+      run: |
+        minikube image load backend:latest
+        minikube image load frontend:latest
+
+    - name: Deploy Kubernetes Resources
+      run: |
+        kubectl apply -f k8s/namespace.yaml
+        kubectl apply -f k8s/postgres-deployment.yaml
+        kubectl apply -f k8s/backend-deployment.yaml
+        kubectl apply -f k8s/frontend-deployment.yaml
+        kubectl apply -f k8s/services.yaml
+        kubectl apply -f k8s/ingress.yaml
+
+    - name: Verify Deployment
+      run: |
+        kubectl get pods -n enterprise
+        kubectl get svc -n enterprise
+        kubectl get ingress -n enterprise

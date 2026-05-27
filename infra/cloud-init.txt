@@ -1,0 +1,30 @@
+#cloud-config
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - docker.io
+  - curl
+  - apt-transport-https
+  - ca-certificates
+
+runcmd:
+  - systemctl enable docker
+  - systemctl start docker
+
+  - usermod -aG docker azureuser
+
+# Install kubectl
+  - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+  - install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+# Install Minikube
+  - curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
+  - install minikube-linux-amd64 /usr/local/bin/minikube
+
+# Start Minikube
+  - sudo -u azureuser minikube start --driver=docker
+
+# Enable ingress
+  - sudo -u azureuser minikube addons enable ingress

@@ -1,0 +1,48 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: frontend-service
+  namespace: enterprise
+
+spec:
+  selector:
+    app: frontend
+
+  ports:
+  - port: 80
+    targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: backend-service
+  namespace: enterprise
+
+spec:
+  selector:
+    app: backend
+
+  ports:
+  - port: 3000
+    targetPort: 3000
+
+---
+
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: postgres
+  namespace: enterprise
+
+spec:
+  selector:
+    app: postgres
+
+  ports:
+  - port: 5432
+    targetPort: 5432
