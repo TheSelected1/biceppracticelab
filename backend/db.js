@@ -1,6 +1,6 @@
 const { Pool }=require('pg');
 
-constpool=newPool({
+const pool=newPool({
   host:process.env.DB_HOST,
   user:process.env.DB_USER,
   password:process.env.DB_PASSWORD,
