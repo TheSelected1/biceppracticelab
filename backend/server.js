@@ -11,7 +11,7 @@ app.get('/api/health',async (req,res) => {
 
 try {
 
-const result=awaitpool.query('SELECT NOW()');
+const result=await pool.query('SELECT NOW()');
 
 res.json({
       status:'healthy',
